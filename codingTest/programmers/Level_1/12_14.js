@@ -35,3 +35,53 @@ const solution = (n, m) => {
 
     return answer;
 }
+
+// for문 역순 탐색 방식
+/*
+위에 작성한 방식에서 for문을 역순으로 탐색하도록 개선시킨 방식이다.
+최대공약수는 가장 큰 공약수를 의미하기 때문에 큰 숫자부터 확인하면 처음 발견한 공약수가 바로 최대 공약수가 되는 방식을 이용하였다.
+최대 공약수가 되었을때 i 값을 answer 배열에 push 하면 되기 때문에 위에 for과 달리 별도로 gcd라는 변수를 선언하지 않고 바로 push를 진행한다. 
+break를 통해서 일치하는 i값이 나오면 바로 종료한다.
+*/
+const solution = (n, m) => {
+    let answer = [];
+
+    for (let i = Math.min(n, m); i >= 1; i--) {
+        if (n % i === 0 && m % i === 0) {
+            answer.push(i);
+            answer.push((n * m) / i);
+            break;
+        }
+    }
+
+    return answer;
+}
+
+// 유클리드 호제법(반복문)
+/*
+유클리드 호제법은 두 자연수의 최대공약수를 효율적으로 구하는 알고리즘으로 두 수를 나눈 나머지가 0이 될 때까지 나누는 수와 나머지를 이용하여 나눗셈을 반복하는 것이다.
+최소공배수를 계산할 때 기존 n, m이 필요하므로 a, b라는 변수를 선언한다.
+while(b !== 0) 을 선언하여 나머지가 0이 될 때까지 반복하고 temp에 두 수를 나눈 나머지를 저장하고 a에 기존 나누는 수를 저장 b에 나머지를 저장한다.
+이후 이전 for문과 같이 answer 배열에 최대공약수와, 최대공배수를 구하는 공식을 이용해 값을 push 한다.
+
+n=18, m=12 라고 가정할 경우 유클리드 호제법을 사용했을때 나오는 결과이다. 
+반복 1회 -> a=18, b=12, temp=6 -> 변경된 a = 12, 변경된 b=6
+반복 2회 -> a=12, b=6, temp=0 -> 변경된 a=6, 변경된 b=0
+종료 a=6, b=0
+*/
+const solution = (n, m) => {
+    let answer = [];
+    let a = n;
+    let b = m;
+
+    while (b !== 0) {
+        let temp = a % b;
+        a = b;
+        b = temp;
+    }
+
+    answer.push(a);
+    answer.push((n * m) / a);
+
+    return answer;
+}
